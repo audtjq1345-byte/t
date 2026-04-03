@@ -1,0 +1,298 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    --bg-gradient-game: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    --text-color: #2d3436;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Jua', sans-serif;
+    user-select: none; /* 터치 기기 글씨 드래그 방지 */
+    -webkit-tap-highlight-color: transparent; /* 모바일 터치 하이라이트 제거 */
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-color);
+    transition: background 0.5s;
+}
+
+/* 앱 메인 컨테이너 */
+#app {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2), 0 0 40px rgba(255, 255, 255, 0.5);
+    width: 95%;
+    max-width: 500px;
+    height: 90vh;
+    max-height: 850px;
+    overflow-y: auto;
+    position: relative;
+    border: 6px solid #ffeaa7;
+}
+
+/* 스크롤바 숨기기 */
+#app::-webkit-scrollbar { display: none; }
+#app { -ms-overflow-style: none; scrollbar-width: none; }
+
+.screen {
+    padding: 20px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 오답일 때 화면 흔들림 효과 */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-15px) rotate(-5deg); }
+    50% { transform: translateX(15px) rotate(5deg); }
+    75% { transform: translateX(-15px) rotate(-5deg); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* 통통 튀는 등장 효과 */
+@keyframes bounceIn {
+    0% { transform: scale(0.1); opacity: 0; }
+    60% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+.bounce {
+    animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 텍스트 스타일 */
+h1 {
+    font-size: 2.3rem;
+    color: #ff4757;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    line-height: 1.3;
+}
+
+p {
+    font-size: 1.4rem;
+    color: #576574;
+    margin-bottom: 15px;
+}
+
+/* 말랑말랑 젤리버튼 (메인 버튼들) */
+.jelly-btn {
+    background: linear-gradient(to bottom, #ff9ff3, #f368e0);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 5px;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #b33771, 0 15px 20px rgba(0,0,0,0.2);
+    transition: all 0.1s;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.jelly-btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #b33771, 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* 마법 버튼 (랜덤 전체문제) */
+.magic-btn {
+    background: linear-gradient(to bottom, #00d2d3, #01a3a4);
+    box-shadow: 0 8px 0 #008080, 0 15px 20px rgba(0,0,0,0.2);
+    grid-column: span 2; /* 2칸 차지 */
+    font-size: 2rem;
+}
+
+.magic-btn:active {
+    box-shadow: 0 0px 0 #008080, 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* 단 선택 그리드 레이아웃 */
+.dan-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+/* --- 게임 스크린 전용 스타일 --- */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+/* 뒤로가기 버튼 */
+.jelly-btn.small {
+    font-size: 1.1rem;
+    padding: 10px 15px;
+    border-radius: 15px;
+    background: linear-gradient(to bottom, #48dbfb, #0abde3);
+    box-shadow: 0 5px 0 #0984e3, 0 10px 15px rgba(0,0,0,0.2);
+}
+
+.jelly-btn.small:active {
+    transform: translateY(5px);
+    box-shadow: 0 0px 0 #0984e3, 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* 점수 표시판 */
+.score-board {
+    font-size: 1.5rem;
+    background-color: #feca57;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 3px solid #ff9f43;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* 문제 영역 */
+.problem-container {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+    border: 5px dashed #cd84f1;
+}
+
+#problem {
+    font-size: 4rem;
+    color: #1dd1a1; /* 화사한 초록색 */
+    font-weight: bold;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+}
+
+/* 답 입력란 영역 */
+.input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#answer-input {
+    flex: 1;
+    font-size: 3rem;
+    text-align: center;
+    border-radius: 20px;
+    border: 4px solid #ff9ff3;
+    outline: none;
+    color: #ff4757;
+    background: #fff0f5;
+    pointer-events: none; /* 가상 키패드 사용하므로 직접 클릭 막음 */
+}
+
+/* 확인 버튼 */
+#submit-btn {
+    font-size: 1.8rem;
+    width: 130px;
+    background: linear-gradient(to bottom, #1dd1a1, #10ac84);
+    box-shadow: 0 8px 0 #01a3a4, 0 15px 20px rgba(0,0,0,0.2);
+}
+
+#submit-btn:active {
+    box-shadow: 0 0px 0 #01a3a4, 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* 가상의 크고 유치한 숫자패드 레이아웃 */
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: auto;
+    padding-bottom: 10px;
+}
+
+.num-btn {
+    background: white;
+    border: 4px solid #54a0ff;
+    border-radius: 20px;
+    font-size: 2.2rem;
+    color: #2e86de;
+    padding: 12px 0;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #2e86de;
+    transition: all 0.1s;
+}
+
+.num-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 0px 0 #2e86de;
+    background: #c8d6e5;
+}
+
+.clear-btn {
+    font-size: 1.5rem;
+    background: #ff6b6b;
+    color: white;
+    border-color: #ee5253;
+    box-shadow: 0 5px 0 #ee5253;
+    grid-column: span 2;
+}
+
+.clear-btn:active {
+    box-shadow: 0 0px 0 #ee5253;
+}
+
+/* 칭찬/오답 애니메이션 팝업 배경 */
+#feedback-modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255,255,255,0.85); /* 밝은 반투명 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    border-radius: 25px; /* 앱 테두리에 맞춤 */
+}
+
+/* 팝업 컨텐츠 박스 */
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 40px;
+    text-align: center;
+    border: 8px solid #feca57;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+#feedback-message {
+    font-size: 3rem;
+    color: #ff9f43;
+    margin-bottom: 20px;
+}
+
+#feedback-emoji {
+    font-size: 6rem;
+}
+
+/* 축하용 캔버스 덮어씌우기 */
+#canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}

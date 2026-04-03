@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>동물 친구들과 구구단 대모험! 🦄</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 구글 폰트 적용 (아이들에게 친숙한 Jua 폰트) -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- 메인 화면: 단수 선택 -->
+        <div id="main-screen" class="screen active">
+            <h1>🌈 동물 친구들과<br>구구단 대모험! 🐶</h1>
+            <p>연습할 단을 선택해봐! 👇</p>
+            <div class="dan-selector">
+                <button class="jelly-btn" data-dan="2">2단<br>🐭</button>
+                <button class="jelly-btn" data-dan="3">3단<br>🐱</button>
+                <button class="jelly-btn" data-dan="4">4단<br>🐶</button>
+                <button class="jelly-btn" data-dan="5">5단<br>🦊</button>
+                <button class="jelly-btn" data-dan="6">6단<br>🐻</button>
+                <button class="jelly-btn" data-dan="7">7단<br>🐼</button>
+                <button class="jelly-btn" data-dan="8">8단<br>🐯</button>
+                <button class="jelly-btn" data-dan="9">9단<br>🦁</button>
+                <button class="jelly-btn magic-btn" data-dan="random">모두 섞어서!<br>🦄✨</button>
+            </div>
+        </div>
+
+        <!-- 게임 화면: 문제 출제 및 연습 -->
+        <div id="game-screen" class="screen hidden">
+            <div class="header">
+                <button id="back-btn" class="jelly-btn small">⬅️ 뒤로</button>
+                <div class="score-board">별점수: <span id="score">0</span> 🌟</div>
+            </div>
+            
+            <div class="problem-container">
+                <div id="problem">2 x 3 = ?</div>
+            </div>
+
+            <!-- 아이들이 키보드 없이 쉽게 터치/클릭할 수 있는 입력 폼 -->
+            <div class="input-container">
+                <input type="text" id="answer-input" placeholder="정답은?" readonly>
+                <button id="submit-btn" class="jelly-btn">확인! 🚀</button>
+            </div>
+
+            <!-- 숫자 키패드 -->
+            <div class="numpad">
+                <button class="num-btn">1</button>
+                <button class="num-btn">2</button>
+                <button class="num-btn">3</button>
+                <button class="num-btn">4</button>
+                <button class="num-btn">5</button>
+                <button class="num-btn">6</button>
+                <button class="num-btn">7</button>
+                <button class="num-btn">8</button>
+                <button class="num-btn">9</button>
+                <button class="num-btn clear-btn">지우기 💦</button>
+                <button class="num-btn">0</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- 정답/오답 피드백 모달 파업창 -->
+    <div id="feedback-modal" class="hidden">
+        <div class="modal-content">
+            <h2 id="feedback-message">딩동댕! 🎉</h2>
+            <div id="feedback-emoji">🤩</div>
+        </div>
+    </div>
+
+    <!-- 파티클 이펙트용 캔버스 (canvas-confetti 라이브러리 사용) -->
+    <canvas id="canvas"></canvas>
+
+    <!-- 재미있는 효과음 추가 -->
+    <audio id="pop-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    <audio id="success-sound" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3" preload="auto"></audio>
+    <audio id="wrong-sound" src="https://assets.mixkit.co/active_storage/sfx/2954/2954-preview.mp3" preload="auto"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
